@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Triage Notes</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside>
+        <div class="brand"><span>TN</span><strong>Triage</strong></div>
+        <nav>
+          <button class="nav-item active" data-view="today">Today <b id="todayCount">0</b></button>
+          <button class="nav-item" data-view="tasks">All tasks</button>
+          <button class="nav-item" data-view="notes">Notes</button>
+        </nav>
+        <button id="newNote" class="primary">+ New note</button>
+      </aside>
+      <main>
+        <header>
+          <div>
+            <p class="eyebrow" id="dateLabel"></p>
+            <h1 id="pageTitle">Today</h1>
+          </div>
+          <label class="search"><span aria-hidden="true">⌕</span><input id="search" placeholder="Search notes and tasks" /></label>
+        </header>
+        <section id="stats" class="stats"></section>
+        <section id="content"></section>
+      </main>
+    </div>
+
+    <dialog id="noteDialog">
+      <form id="noteForm">
+        <div class="dialog-head"><div><p class="eyebrow">Turn messy text into next steps</p><h2>Add a note</h2></div><button type="button" class="icon" id="closeDialog">×</button></div>
+        <label>Title<input id="noteTitle" name="title" placeholder="e.g. Product sync" /></label>
+        <label>Notes<textarea id="noteText" name="text" required placeholder="Paste meeting notes or a voice transcript..."></textarea></label>
+        <div class="dialog-actions"><button type="button" id="cancelDialog">Cancel</button><button class="primary" id="saveNote" type="submit">Extract and save</button></div>
+      </form>
+    </dialog>
+    <script src="/app.js"></script>
+  </body>
+</html>
